@@ -1,0 +1,116 @@
+{
+  "identity": {
+    "name": "E1 Dark Market",
+    "tone": "Electric, High-Contrast, Product-Focused",
+    "archetype": "Electric & Neon (Toned Down for Commerce)",
+    "description": "A sleek, dark-mode-only marketplace that feels like a premium night-mode store. High contrast, neon accents, and sharp typography."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "\"Space Grotesk\", sans-serif",
+      "body": "\"Manrope\", sans-serif",
+      "mono": "\"JetBrains Mono\", monospace"
+    },
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap",
+    "rules": {
+      "headings": "uppercase tracking-tight font-bold",
+      "subheadings": "font-medium text-muted-foreground tracking-wide",
+      "body": "leading-relaxed text-base"
+    }
+  },
+  "colors": {
+    "mode": "dark",
+    "palette": {
+      "background": "#09090b",
+      "foreground": "#fafafa",
+      "card": "#18181b",
+      "card_foreground": "#fafafa",
+      "primary": "#6366f1",
+      "primary_foreground": "#ffffff",
+      "secondary": "#27272a",
+      "secondary_foreground": "#fafafa",
+      "muted": "#27272a",
+      "muted_foreground": "#a1a1aa",
+      "accent": "#bef264",
+      "accent_foreground": "#000000",
+      "destructive": "#ef4444",
+      "destructive_foreground": "#ffffff",
+      "border": "#27272a",
+      "input": "#27272a",
+      "ring": "#6366f1"
+    },
+    "utils": {
+      "glass_bg": "bg-black/60 backdrop-blur-xl border border-white/10",
+      "neon_glow": "shadow-[0_0_20px_-5px_rgba(99,102,241,0.6)]"
+    }
+  },
+  "layout": {
+    "spacing": {
+      "container_padding": "p-6 md:p-12 lg:p-16",
+      "section_gap": "gap-12 md:gap-24",
+      "item_gap": "gap-6"
+    },
+    "grid_strategies": {
+      "catalog": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6",
+      "bento_hero": "grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-[minmax(100px,auto)]"
+    }
+  },
+  "components": {
+    "buttons": {
+      "default": "rounded-md font-medium transition-all duration-200 active:scale-95",
+      "primary": "bg-primary text-white hover:bg-primary/90 hover:shadow-[0_0_15px_rgba(99,102,241,0.5)]",
+      "outline": "border border-input bg-transparent hover:bg-accent hover:text-accent-foreground hover:border-accent"
+    },
+    "cards": {
+      "product": "group relative overflow-hidden rounded-lg border border-border bg-card hover:border-primary/50 transition-colors duration-300",
+      "image_container": "aspect-square overflow-hidden bg-zinc-900",
+      "hover_effect": "group-hover:scale-105 transition-transform duration-500"
+    },
+    "inputs": {
+      "style": "bg-zinc-900/50 border-zinc-800 focus:border-primary focus:ring-1 focus:ring-primary/50 rounded-md"
+    },
+    "badges": {
+      "price": "bg-zinc-900 text-white border border-zinc-800 font-mono"
+    }
+  },
+  "assets": {
+    "images": {
+      "electronics": [
+        "https://images.unsplash.com/photo-1759588071845-3864bd8cc9d3?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1769594362058-d561f024a235?q=80&w=800&auto=format&fit=crop"
+      ],
+      "clothing": [
+        "https://images.unsplash.com/photo-1737623473291-99f0b3c9587e?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1759096326551-9ad3745f0431?q=80&w=800&auto=format&fit=crop"
+      ],
+      "furniture": [
+        "https://images.unsplash.com/photo-1765766602624-861292c3bc8f?q=80&w=800&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1765766570192-9d2751993f39?q=80&w=800&auto=format&fit=crop"
+      ],
+      "hero_bg": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop"
+    },
+    "icons": "Use 'lucide-react' for all icons (ShoppingBag, User, Search, Filter, Menu, X, ChevronRight, Star, Heart)."
+  },
+  "universal_guidelines": [
+    "Use ONLY .js and .jsx extensions for files. Do NOT use .ts or .tsx.",
+    "Mandatory Dark Mode: Ensure 'dark' class is applied to html/body or managed via context. No white backgrounds.",
+    "Interactive Elements: Must have 'data-testid' attributes (e.g., 'data-testid=\"add-to-cart-btn\"').",
+    "Micro-interactions: Buttons must scale down slightly on click (active:scale-95). Links must have hover color changes.",
+    "Loading States: Use skeletons for data fetching. Do not show empty white screens.",
+    "Empty States: If no ads found, show a creative empty state illustration/icon, not just text.",
+    "Accessibility: Ensure text contrast > 4.5:1. Use specific shades of gray (zinc-400) for secondary text.",
+    "Forms: Use React Hook Form + Zod for validation (if applicable) or standard controlled inputs.",
+    "Do NOT use gradients for main backgrounds. Use solid dark colors (zinc-950) to avoid banding.",
+    "Use 'sonner' for toast notifications."
+  ],
+  "instructions_to_main_agent": [
+    "1. SETUP: Install necessary packages: `yarn add lucide-react clsx tailwind-merge framer-motion`.",
+    "2. THEME: Update `tailwind.config.js` with the colors defined in `colors.palette`.",
+    "3. FONTS: Add the Google Fonts link to `public/index.html` or `index.css`.",
+    "4. COMPONENTS: Create reusable `Button`, `Input`, `Card`, `Badge` components in `src/components/ui/` following the design rules.",
+    "5. LAYOUT: Build a `Layout` component that handles the Navbar (Sticky, Glass) and Footer.",
+    "6. PAGES: Implement `Home` (Catalog), `ProductDetail` (View), and `Admin` (Dashboard).",
+    "7. MOCK DATA: Use the provided image URLs to create a mock database/state for the ads.",
+    "8. FILTERS: Implement client-side filtering for Price, Category, and Location on the Home page."
+  ]
+}
