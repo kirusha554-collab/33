@@ -13,7 +13,7 @@ const ProductCard = ({ product }) => {
   return (
     <Link 
       to={`/product/${product.id}`}
-      className="product-card block"
+      className="product-card group block"
       data-testid={`product-card-${product.id}`}
     >
       <div className="product-image-container">
