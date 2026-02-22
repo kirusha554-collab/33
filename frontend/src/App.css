@@ -1,34 +1,109 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* App specific styles */
+.product-card {
+    @apply group relative overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 hover:border-indigo-500/50 transition-all duration-300;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
+.product-card:hover {
+    box-shadow: 0 0 30px -10px rgba(99, 102, 241, 0.4);
+}
+
+.product-image-container {
+    @apply aspect-square overflow-hidden bg-zinc-950;
+}
+
+.product-image {
+    @apply w-full h-full object-cover transition-transform duration-500;
+}
+
+.product-card:hover .product-image {
+    @apply scale-105;
+}
+
+/* Button styles */
+.btn-primary {
+    @apply bg-indigo-500 text-white font-medium rounded-md px-4 py-2 
+           hover:bg-indigo-600 hover:shadow-[0_0_15px_rgba(99,102,241,0.5)] 
+           active:scale-95 transition-all duration-200;
+}
+
+.btn-outline {
+    @apply border border-zinc-700 bg-transparent text-zinc-200 font-medium rounded-md px-4 py-2
+           hover:bg-lime-400 hover:text-black hover:border-lime-400
+           active:scale-95 transition-all duration-200;
+}
+
+.btn-ghost {
+    @apply bg-transparent text-zinc-400 font-medium rounded-md px-4 py-2
+           hover:bg-zinc-800 hover:text-white
+           active:scale-95 transition-all duration-200;
+}
+
+/* Input styles */
+.input-field {
+    @apply w-full bg-zinc-900/50 border border-zinc-800 rounded-md px-4 py-2.5
+           text-white placeholder-zinc-500
+           focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50
+           outline-none transition-all duration-200;
+}
+
+/* Badge styles */
+.badge-price {
+    @apply bg-zinc-900 text-white border border-zinc-800 font-mono px-2 py-1 rounded text-sm;
+}
+
+.badge-category {
+    @apply bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 px-2 py-1 rounded text-xs uppercase tracking-wide;
+}
+
+/* Animation keyframes */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
     }
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
-}
-
-.App-link {
-    color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px -5px rgba(99, 102, 241, 0.4);
     }
-    to {
-        transform: rotate(360deg);
+    50% {
+        box-shadow: 0 0 30px -5px rgba(99, 102, 241, 0.6);
     }
 }
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Stagger children animations */
+.stagger-children > * {
+    opacity: 0;
+    animation: slideUp 0.5s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.7s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.8s; }
