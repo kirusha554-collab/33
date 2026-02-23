@@ -52,11 +52,11 @@ const AdminLogin = () => {
       }
 
       login(data.access_token);
-      toast.success(isLogin ? "Вход выполнен успешно!" : "Регистрация успешна!");
+      toast.success(isLogin ? "Вхід виконано успішно!" : "Реєстрація успішна!");
       navigate("/admin/dashboard");
     } catch (error) {
       console.error("Auth error:", error);
-      toast.error(error.message || "Ошибка авторизации");
+      toast.error(error.message || "Помилка авторизації");
     } finally {
       setLoading(false);
     }
@@ -75,12 +75,12 @@ const AdminLogin = () => {
             <span className="font-heading font-bold text-2xl">МАРКЕТ</span>
           </Link>
           <h1 className="mt-6 font-heading text-2xl font-bold text-white">
-            {isLogin ? "Вход в админ-панель" : "Регистрация админа"}
+            {isLogin ? "Вхід в адмін-панель" : "Реєстрація адміна"}
           </h1>
           <p className="mt-2 text-zinc-400">
             {isLogin
-              ? "Войдите для управления объявлениями"
-              : "Создайте аккаунт администратора"}
+              ? "Увійдіть для керування оголошеннями"
+              : "Створіть обліковий запис адміністратора"}
           </p>
         </div>
 
@@ -92,13 +92,13 @@ const AdminLogin = () => {
         >
           {!isLogin && (
             <div className="space-y-2">
-              <label className="text-sm text-zinc-400 font-medium">Имя</label>
+              <label className="text-sm text-zinc-400 font-medium">Ім'я</label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500" />
                 <Input
                   type="text"
                   name="name"
-                  placeholder="Ваше имя"
+                  placeholder="Ваше ім'я"
                   value={formData.name}
                   onChange={handleChange}
                   required={!isLogin}
@@ -150,17 +150,16 @@ const AdminLogin = () => {
             data-testid="submit-btn"
           >
             {loading ? (
-              <span className="animate-pulse">Загрузка...</span>
+              <span className="animate-pulse">Завантаження...</span>
             ) : (
               <>
-                {isLogin ? "Войти" : "Зарегистрироваться"}
+                {isLogin ? "Увійти" : "Зареєструватися"}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </>
             )}
           </Button>
         </form>
 
-        {/* Toggle */}
         <div className="text-center">
           <button
             onClick={() => setIsLogin(!isLogin)}
@@ -169,13 +168,13 @@ const AdminLogin = () => {
           >
             {isLogin ? (
               <>
-                Нет аккаунта?{" "}
-                <span className="text-indigo-400">Зарегистрируйтесь</span>
+                Немає облікового запису?{" "}
+                <span className="text-indigo-400">Зареєструйтесь</span>
               </>
             ) : (
               <>
-                Уже есть аккаунт?{" "}
-                <span className="text-indigo-400">Войдите</span>
+                Вже є обліковий запис?{" "}
+                <span className="text-indigo-400">Увійдіть</span>
               </>
             )}
           </button>
@@ -187,7 +186,7 @@ const AdminLogin = () => {
             to="/"
             className="text-sm text-zinc-500 hover:text-zinc-300 transition-colors"
           >
-            ← Вернуться на сайт
+            ← Повернутися на сайт
           </Link>
         </div>
       </div>
