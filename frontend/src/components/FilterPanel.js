@@ -38,7 +38,7 @@ const FilterPanel = ({
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500" />
         <Input
           type="text"
-          placeholder="Поиск товаров..."
+          placeholder="Пошук товарів..."
           value={filters.search || ""}
           onChange={(e) => handleFilterChange("search", e.target.value)}
           className="pl-10 bg-zinc-900 border-zinc-800 focus:border-indigo-500 focus:ring-indigo-500/50"
@@ -50,7 +50,7 @@ const FilterPanel = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Category */}
         <div className="space-y-2">
-          <label className="text-sm text-zinc-400 font-medium">Категория</label>
+          <label className="text-sm text-zinc-400 font-medium">Категорія</label>
           <Select
             value={filters.category || "all"}
             onValueChange={(value) =>
@@ -61,10 +61,10 @@ const FilterPanel = ({
               className="bg-zinc-900 border-zinc-800"
               data-testid="category-select"
             >
-              <SelectValue placeholder="Все категории" />
+              <SelectValue placeholder="Всі категорії" />
             </SelectTrigger>
             <SelectContent className="bg-zinc-900 border-zinc-800">
-              <SelectItem value="all">Все категории</SelectItem>
+              <SelectItem value="all">Всі категорії</SelectItem>
               {categories.map((cat) => (
                 <SelectItem key={cat} value={cat}>
                   {cat}
@@ -76,7 +76,7 @@ const FilterPanel = ({
 
         {/* Location */}
         <div className="space-y-2">
-          <label className="text-sm text-zinc-400 font-medium">Локация</label>
+          <label className="text-sm text-zinc-400 font-medium">Локація</label>
           <Select
             value={filters.location || "all"}
             onValueChange={(value) =>
@@ -87,10 +87,10 @@ const FilterPanel = ({
               className="bg-zinc-900 border-zinc-800"
               data-testid="location-select"
             >
-              <SelectValue placeholder="Все города" />
+              <SelectValue placeholder="Всі міста" />
             </SelectTrigger>
             <SelectContent className="bg-zinc-900 border-zinc-800">
-              <SelectItem value="all">Все города</SelectItem>
+              <SelectItem value="all">Всі міста</SelectItem>
               {locations.map((loc) => (
                 <SelectItem key={loc} value={loc}>
                   {loc}
@@ -102,7 +102,7 @@ const FilterPanel = ({
 
         {/* Min Price */}
         <div className="space-y-2">
-          <label className="text-sm text-zinc-400 font-medium">Цена от</label>
+          <label className="text-sm text-zinc-400 font-medium">Ціна від</label>
           <Input
             type="number"
             placeholder="0"
@@ -115,7 +115,7 @@ const FilterPanel = ({
 
         {/* Max Price */}
         <div className="space-y-2">
-          <label className="text-sm text-zinc-400 font-medium">Цена до</label>
+          <label className="text-sm text-zinc-400 font-medium">Ціна до</label>
           <Input
             type="number"
             placeholder="999999"
@@ -135,7 +135,7 @@ const FilterPanel = ({
           data-testid="apply-filters-btn"
         >
           <Filter className="w-4 h-4 mr-2" />
-          Применить фильтры
+          Застосувати фільтри
         </Button>
 
         {hasActiveFilters && (
@@ -146,7 +146,7 @@ const FilterPanel = ({
             data-testid="clear-filters-btn"
           >
             <X className="w-4 h-4 mr-2" />
-            Сбросить
+            Скинути
           </Button>
         )}
       </div>
