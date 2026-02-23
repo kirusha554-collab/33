@@ -91,22 +91,22 @@ const HomePage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="text-center space-y-6 animate-fade-in">
             <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight">
-              НАЙДИ{" "}
-              <span className="text-indigo-500">ЛУЧШИЕ</span>{" "}
-              ТОВАРЫ
+              ЗНАЙДИ{" "}
+              <span className="text-indigo-500">НАЙКРАЩІ</span>{" "}
+              ТОВАРИ
             </h1>
             <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-              Электроника, одежда, мебель — всё в одном месте. 
-              Находите выгодные предложения прямо сейчас.
+              Електроніка, одяг, меблі — все в одному місці. 
+              Знаходьте вигідні пропозиції прямо зараз.
             </p>
             <div className="flex items-center justify-center gap-6 pt-4">
               <div className="flex items-center gap-2 text-zinc-500">
                 <Package className="w-5 h-5 text-indigo-500" />
-                <span>{products.length} товаров</span>
+                <span>{products.length} товарів</span>
               </div>
               <div className="flex items-center gap-2 text-zinc-500">
                 <TrendingUp className="w-5 h-5 text-lime-400" />
-                <span>Актуальные цены</span>
+                <span>Актуальні ціни</span>
               </div>
             </div>
           </div>
@@ -157,10 +157,10 @@ const HomePage = () => {
             >
               <Package className="w-16 h-16 mx-auto text-zinc-700 mb-4" />
               <h3 className="font-heading text-xl font-semibold text-zinc-400 mb-2">
-                Товары не найдены
+                Товари не знайдено
               </h3>
               <p className="text-zinc-500">
-                Попробуйте изменить параметры поиска или сбросить фильтры
+                Спробуйте змінити параметри пошуку або скинути фільтри
               </p>
             </div>
           )}
