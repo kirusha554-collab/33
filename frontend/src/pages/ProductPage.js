@@ -27,7 +27,7 @@ const ProductPage = () => {
       setProduct(data);
     } catch (error) {
       console.error("Failed to fetch product:", error);
-      toast.error("Не удалось загрузить товар");
+      toast.error("Не вдалося завантажити товар");
     } finally {
       setLoading(false);
     }
@@ -70,15 +70,15 @@ const ProductPage = () => {
     return (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
         <h2 className="font-heading text-2xl font-bold text-white mb-4">
-          Товар не найден
+          Товар не знайдено
         </h2>
         <p className="text-zinc-400 mb-8">
-          Возможно, он был удалён или ссылка неверна
+          Можливо, його було видалено або посилання невірне
         </p>
         <Link to="/">
           <Button className="bg-indigo-500 hover:bg-indigo-600">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Вернуться в каталог
+            Повернутися до каталогу
           </Button>
         </Link>
       </div>
@@ -95,7 +95,7 @@ const ProductPage = () => {
           data-testid="back-link"
         >
           <ArrowLeft className="w-5 h-5" />
-          <span>Назад в каталог</span>
+          <span>Назад до каталогу</span>
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
@@ -150,7 +150,7 @@ const ProductPage = () => {
             {/* Description */}
             <div className="space-y-3">
               <h2 className="font-heading text-lg font-semibold text-white">
-                Описание
+                Опис
               </h2>
               <p
                 className="text-zinc-400 leading-relaxed whitespace-pre-wrap"
@@ -164,7 +164,7 @@ const ProductPage = () => {
             {(product.contact_phone || product.contact_email) && (
               <div className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-4 space-y-3">
                 <h2 className="font-heading text-lg font-semibold text-white">
-                  Контакты
+                  Контакти
                 </h2>
                 {product.contact_phone && (
                   <div className="flex items-center gap-3 text-zinc-400">
