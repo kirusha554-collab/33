@@ -205,9 +205,9 @@ const AdminDashboard = () => {
   };
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat("ru-RU", {
+    return new Intl.NumberFormat("uk-UA", {
       style: "currency",
-      currency: "RUB",
+      currency: "UAH",
       maximumFractionDigits: 0,
     }).format(price);
   };
@@ -420,7 +420,7 @@ const AdminDashboard = () => {
 
               <div className="space-y-2">
                 <label className="text-sm text-zinc-400 font-medium">
-                  Цена (₽) *
+                  Ціна (₴) *
                 </label>
                 <Input
                   name="price"
@@ -469,7 +469,7 @@ const AdminDashboard = () => {
                   value={formData.location}
                   onChange={handleChange}
                   required
-                  placeholder="Москва"
+                  placeholder="Київ"
                   className="bg-zinc-800 border-zinc-700"
                   data-testid="form-location"
                 />

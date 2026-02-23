@@ -34,15 +34,15 @@ const ProductPage = () => {
   };
 
   const formatPrice = (price) => {
-    return new Intl.NumberFormat("ru-RU", {
+    return new Intl.NumberFormat("uk-UA", {
       style: "currency",
-      currency: "RUB",
+      currency: "UAH",
       maximumFractionDigits: 0,
     }).format(price);
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString("ru-RU", {
+    return new Date(dateString).toLocaleDateString("uk-UA", {
       day: "numeric",
       month: "long",
       year: "numeric",

@@ -3,9 +3,9 @@ import { MapPin } from "lucide-react";
 
 const ProductCard = ({ product }) => {
   const formatPrice = (price) => {
-    return new Intl.NumberFormat("ru-RU", {
+    return new Intl.NumberFormat("uk-UA", {
       style: "currency",
-      currency: "RUB",
+      currency: "UAH",
       maximumFractionDigits: 0,
     }).format(price);
   };
