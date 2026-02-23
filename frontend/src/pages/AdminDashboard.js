@@ -393,8 +393,8 @@ const AdminDashboard = () => {
       </main>
 
       {/* Add/Edit Modal */}
-      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="bg-zinc-900 border-zinc-800 max-w-2xl max-h-[90vh] overflow-y-auto">
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen} modal={true}>
+        <DialogContent className="bg-zinc-900 border-zinc-800 max-w-2xl max-h-[90vh] overflow-y-auto z-[60]">
           <DialogHeader>
             <DialogTitle className="font-heading text-xl text-white">
               {selectedAd ? "Редактировать объявление" : "Новое объявление"}
@@ -450,9 +450,9 @@ const AdminDashboard = () => {
                   >
                     <SelectValue placeholder="Выберите категорию" />
                   </SelectTrigger>
-                  <SelectContent className="bg-zinc-800 border-zinc-700">
+                  <SelectContent className="bg-zinc-800 border-zinc-700 z-[100]" portal={false}>
                     {CATEGORIES.map((cat) => (
-                      <SelectItem key={cat} value={cat}>
+                      <SelectItem key={cat} value={cat} data-testid={`category-${cat}`}>
                         {cat}
                       </SelectItem>
                     ))}
