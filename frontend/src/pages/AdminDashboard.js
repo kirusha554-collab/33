@@ -86,7 +86,7 @@ const AdminDashboard = () => {
       setAds(data || []);
     } catch (error) {
       console.error("Failed to fetch ads:", error);
-      toast.error("Не удалось загрузить объявления");
+      toast.error("Не вдалося завантажити оголошення");
     } finally {
       setLoading(false);
     }
@@ -157,13 +157,13 @@ const AdminDashboard = () => {
       }
 
       toast.success(
-        selectedAd ? "Объявление обновлено!" : "Объявление создано!"
+        selectedAd ? "Оголошення оновлено!" : "Оголошення створено!"
       );
       handleCloseModal();
       fetchAds();
     } catch (error) {
       console.error("Failed to save ad:", error);
-      toast.error(error.message || "Ошибка сохранения");
+      toast.error(error.message || "Помилка збереження");
     } finally {
       setSubmitting(false);
     }
@@ -189,13 +189,13 @@ const AdminDashboard = () => {
         throw new Error("Failed to delete ad");
       }
 
-      toast.success("Объявление удалено!");
+      toast.success("Оголошення видалено!");
       setIsDeleteDialogOpen(false);
       setSelectedAd(null);
       fetchAds();
     } catch (error) {
       console.error("Failed to delete ad:", error);
-      toast.error("Ошибка удаления");
+      toast.error("Помилка видалення");
     }
   };
 
@@ -215,7 +215,7 @@ const AdminDashboard = () => {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-zinc-950">
-        <div className="animate-pulse text-zinc-400">Загрузка...</div>
+        <div className="animate-pulse text-zinc-400">Завантаження...</div>
       </div>
     );
   }
@@ -232,7 +232,7 @@ const AdminDashboard = () => {
                 <span className="font-heading font-bold text-xl">МАРКЕТ</span>
               </Link>
               <span className="hidden sm:block text-zinc-500">|</span>
-              <span className="hidden sm:block text-zinc-400">Админ-панель</span>
+              <span className="hidden sm:block text-zinc-400">Адмін-панель</span>
             </div>
 
             <div className="flex items-center gap-4">
@@ -249,7 +249,7 @@ const AdminDashboard = () => {
                 data-testid="logout-btn"
               >
                 <LogOut className="w-4 h-4 mr-2" />
-                Выйти
+                Вийти
               </Button>
             </div>
           </div>
@@ -262,10 +262,10 @@ const AdminDashboard = () => {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
           <div>
             <h1 className="font-heading text-2xl font-bold text-white">
-              Управление объявлениями
+              Керування оголошеннями
             </h1>
             <p className="text-zinc-400 mt-1">
-              Всего: {ads.length} объявлений
+              Всього: {ads.length} оголошень
             </p>
           </div>
           <Button
@@ -274,14 +274,14 @@ const AdminDashboard = () => {
             data-testid="add-ad-btn"
           >
             <Plus className="w-4 h-4 mr-2" />
-            Добавить объявление
+            Додати оголошення
           </Button>
         </div>
 
         {/* Ads Table */}
         {loading ? (
           <div className="text-center py-16">
-            <div className="animate-pulse text-zinc-400">Загрузка...</div>
+            <div className="animate-pulse text-zinc-400">Завантаження...</div>
           </div>
         ) : ads.length > 0 ? (
           <div className="bg-zinc-900/50 border border-zinc-800 rounded-lg overflow-hidden">
@@ -290,22 +290,22 @@ const AdminDashboard = () => {
                 <thead>
                   <tr className="border-b border-zinc-800 bg-zinc-900/50">
                     <th className="text-left p-4 text-zinc-400 font-medium text-sm">
-                      Изображение
+                      Зображення
                     </th>
                     <th className="text-left p-4 text-zinc-400 font-medium text-sm">
-                      Название
+                      Назва
                     </th>
                     <th className="text-left p-4 text-zinc-400 font-medium text-sm hidden md:table-cell">
-                      Категория
+                      Категорія
                     </th>
                     <th className="text-left p-4 text-zinc-400 font-medium text-sm hidden lg:table-cell">
-                      Локация
+                      Локація
                     </th>
                     <th className="text-left p-4 text-zinc-400 font-medium text-sm">
-                      Цена
+                      Ціна
                     </th>
                     <th className="text-right p-4 text-zinc-400 font-medium text-sm">
-                      Действия
+                      Дії
                     </th>
                   </tr>
                 </thead>
@@ -376,17 +376,17 @@ const AdminDashboard = () => {
           >
             <Package className="w-16 h-16 mx-auto text-zinc-700 mb-4" />
             <h3 className="font-heading text-xl font-semibold text-zinc-400 mb-2">
-              Нет объявлений
+              Немає оголошень
             </h3>
             <p className="text-zinc-500 mb-6">
-              Создайте первое объявление, чтобы начать
+              Створіть перше оголошення, щоб почати
             </p>
             <Button
               onClick={() => handleOpenModal()}
               className="bg-indigo-500 hover:bg-indigo-600"
             >
               <Plus className="w-4 h-4 mr-2" />
-              Создать объявление
+              Створити оголошення
             </Button>
           </div>
         )}
@@ -397,7 +397,7 @@ const AdminDashboard = () => {
         <DialogContent className="bg-zinc-900 border-zinc-800 max-w-2xl max-h-[90vh] overflow-y-auto z-[60]">
           <DialogHeader>
             <DialogTitle className="font-heading text-xl text-white">
-              {selectedAd ? "Редактировать объявление" : "Новое объявление"}
+              {selectedAd ? "Редагувати оголошення" : "Нове оголошення"}
             </DialogTitle>
           </DialogHeader>
 
@@ -405,14 +405,14 @@ const AdminDashboard = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label className="text-sm text-zinc-400 font-medium">
-                  Название *
+                  Назва *
                 </label>
                 <Input
                   name="title"
                   value={formData.title}
                   onChange={handleChange}
                   required
-                  placeholder="Название товара"
+                  placeholder="Назва товару"
                   className="bg-zinc-800 border-zinc-700"
                   data-testid="form-title"
                 />
@@ -438,7 +438,7 @@ const AdminDashboard = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <label className="text-sm text-zinc-400 font-medium">
-                  Категория *
+                  Категорія *
                 </label>
                 <Select
                   value={formData.category}
@@ -448,7 +448,7 @@ const AdminDashboard = () => {
                     className="bg-zinc-800 border-zinc-700"
                     data-testid="form-category"
                   >
-                    <SelectValue placeholder="Выберите категорию" />
+                    <SelectValue placeholder="Виберіть категорію" />
                   </SelectTrigger>
                   <SelectContent className="bg-zinc-800 border-zinc-700 z-[100]" portal={false}>
                     {CATEGORIES.map((cat) => (
@@ -462,7 +462,7 @@ const AdminDashboard = () => {
 
               <div className="space-y-2">
                 <label className="text-sm text-zinc-400 font-medium">
-                  Город/Локация *
+                  Місто/Локація *
                 </label>
                 <Input
                   name="location"
@@ -478,7 +478,7 @@ const AdminDashboard = () => {
 
             <div className="space-y-2">
               <label className="text-sm text-zinc-400 font-medium">
-                URL изображения *
+                URL зображення *
               </label>
               <div className="flex gap-2">
                 <Input
@@ -508,14 +508,14 @@ const AdminDashboard = () => {
 
             <div className="space-y-2">
               <label className="text-sm text-zinc-400 font-medium">
-                Описание *
+                Опис *
               </label>
               <Textarea
                 name="description"
                 value={formData.description}
                 onChange={handleChange}
                 required
-                placeholder="Опишите товар..."
+                placeholder="Опишіть товар..."
                 rows={4}
                 className="bg-zinc-800 border-zinc-700 resize-none"
                 data-testid="form-description"
@@ -531,7 +531,7 @@ const AdminDashboard = () => {
                   name="contact_phone"
                   value={formData.contact_phone}
                   onChange={handleChange}
-                  placeholder="+7 (999) 123-45-67"
+                  placeholder="+380 (99) 123-45-67"
                   className="bg-zinc-800 border-zinc-700"
                   data-testid="form-phone"
                 />
@@ -561,7 +561,7 @@ const AdminDashboard = () => {
                 className="border-zinc-700 text-zinc-400"
               >
                 <X className="w-4 h-4 mr-2" />
-                Отмена
+                Скасувати
               </Button>
               <Button
                 type="submit"
@@ -570,11 +570,11 @@ const AdminDashboard = () => {
                 data-testid="form-submit"
               >
                 {submitting ? (
-                  <span className="animate-pulse">Сохранение...</span>
+                  <span className="animate-pulse">Збереження...</span>
                 ) : (
                   <>
                     <Save className="w-4 h-4 mr-2" />
-                    {selectedAd ? "Сохранить" : "Создать"}
+                    {selectedAd ? "Зберегти" : "Створити"}
                   </>
                 )}
               </Button>
@@ -591,23 +591,23 @@ const AdminDashboard = () => {
         <AlertDialogContent className="bg-zinc-900 border-zinc-800">
           <AlertDialogHeader>
             <AlertDialogTitle className="text-white">
-              Удалить объявление?
+              Видалити оголошення?
             </AlertDialogTitle>
             <AlertDialogDescription className="text-zinc-400">
-              Вы уверены, что хотите удалить "{selectedAd?.title}"? Это действие
-              нельзя отменить.
+              Ви впевнені, що хочете видалити "{selectedAd?.title}"? Цю дію
+              не можна скасувати.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel className="border-zinc-700 text-zinc-400 hover:bg-zinc-800 hover:text-white">
-              Отмена
+              Скасувати
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-red-500 hover:bg-red-600 text-white"
               data-testid="confirm-delete-btn"
             >
-              Удалить
+              Видалити
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
