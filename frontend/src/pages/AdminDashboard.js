@@ -42,7 +42,7 @@ import { toast } from "sonner";
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-const CATEGORIES = ["Электроника", "Одежда", "Мебель"];
+const CATEGORIES = ["Електроніка", "Одяг", "Меблі"];
 
 const emptyForm = {
   title: "",

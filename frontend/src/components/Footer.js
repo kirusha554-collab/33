@@ -10,7 +10,7 @@ const Footer = () => {
             <span className="font-heading font-bold">МАРКЕТ</span>
           </div>
           <p className="text-zinc-500 text-sm">
-            {new Date().getFullYear()} Все права защищены
+            {new Date().getFullYear()} Всі права захищено
           </p>
         </div>
       </div>

@@ -69,7 +69,7 @@ const Navbar = () => {
                 data-testid="mobile-nav-admin"
               >
                 <User className="w-4 h-4" />
-                <span>Админ</span>
+                <span>Адмін</span>
               </Link>
             </div>
           </div>

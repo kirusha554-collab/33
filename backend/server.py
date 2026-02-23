@@ -34,7 +34,7 @@ api_router = APIRouter(prefix="/api")
 security = HTTPBearer()
 
 # Categories
-CATEGORIES = ["Электроника", "Одежда", "Мебель"]
+CATEGORIES = ["Електроніка", "Одяг", "Меблі"]
 
 # Define Models
 class Ad(BaseModel):
